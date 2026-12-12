@@ -2,13 +2,13 @@
 <!-- Petal Synth: index.html holds the markup only.
      style.css  = all styling (light/dark themes via CSS variables)
      script.js  = all logic, including the hand-written DSP engine (see the header comment there) -->
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>Petal Synth</title>
-<meta name="claude:search" content="Petal Synth is a multi-page web app that turns numbers into music. It includes a catalog of 313 real plant records from published field studies (rainforest trees, heath shrubs, mosses, lichens, meadow herbs, iris flowers and tree growth). Tap a plant to see its real measurements, then render and download the sound as a WAV file. You can also paste your own data. Hand-written DSP. The Guide page explains the DSP with live formulas and plots for each instrument. Also called a data sonification tool.">
+<meta name="claude:search" content="Petal Synth is a multi-page web app that turns numbers into music. It includes a catalog of 313 real plant records from published field studies (rainforest trees, heath shrubs, mosses, lichens, meadow herbs, iris flowers and tree growth). Tap a plant to see its real measurements, then render and listen to the sound. You can also paste your own data. Hand-written DSP. The Guide page explains the DSP with live formulas and plots for each instrument. Also called a data sonification tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400..700&family=DM+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 <h1 tabindex="-1">Turn any numbers into music.</h1>
 <p class="lede">Paste a list or load a CSV. Petal Synth cleans the data, then builds the sound sample by sample with its own math, no audio libraries.</p>
 <div class="row"><a class="btn pri" href="#plants">Browse real plants →</a><a class="btn" href="#data">Use my own data</a><button class="btn" id="quick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Try an example</button></div>
-<div class="steps"><a href="#data"><b>1 · Data</b><span>Paste or load numbers</span></a><a href="#sound"><b>2 · Sound</b><span>Pick an instrument</span></a><a href="#listen"><b>3 · Listen</b><span>Play, compare, download</span></a></div>
+<div class="steps"><a href="#data"><b>1 · Data</b><span>Paste or load numbers</span></a><a href="#sound"><b>2 · Sound</b><span>Pick an instrument</span></a><a href="#listen"><b>3 · Listen</b><span>Play and compare</span></a></div>
 </section>
 
 <section class="view" id="v-plants" hidden>
@@ -72,7 +72,7 @@
 <canvas id="sp" width="1000" height="240" style="margin-top:6px" aria-label="Live spectrum analyzer: low pitches on the left, high pitches on the right"></canvas>
 <p class="cap">Live spectrum: low pitches on the left, high on the right. Press play and the wave of energy ripples from left to right.</p>
 <dl class="tiles" id="tiles"></dl>
-<div class="row"><button class="btn pri" id="dl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Download .wav</button><a class="btn" href="#sound">Change sound</a><span class="cap" id="info"></span></div>
+<div class="row"><a class="btn" href="#sound">Change sound</a><span class="cap" id="info"></span></div>
 <p class="cap" id="dlmsg" role="status"></p>
 </div>
 </div>
@@ -125,7 +125,7 @@ LOUDNESS FOLLOWER   env[n] += 0.0004·(|x(t)| − env[n])
 <div class="card" id="g-out"></div>
 
 <div class="card">
-<details open><summary>Hear nothing?</summary><p>Check your device volume and silent switch. If the built-in player is blocked, press Download .wav and open the file in any player.</p></details>
+<details open><summary>Hear nothing?</summary><p>Check your device volume and silent switch. If the built-in player is blocked, try another browser.</p></details>
 <details><summary>Tips</summary><p>Smooth data gives soft tones and noisy data gives bright, moving tones. Press Ctrl or Cmd + Enter in the data box to render quickly. Your instrument and sliders are remembered.</p></details>
 <details><summary>Where the plant data comes from</summary><p>Trees: Barro Colorado Island forest plots (Condit et al. 2002). Shrubs, mosses and lichens: Finnish pine-forest lichen pastures (Väre et al. 1995). Meadow plants: Dutch dune meadows (Batterink and Wijffels 1983). Iris flowers: Anderson 1935 and Fisher 1936. Tree growth: R datasets. Each plant page lists its own source. Everyday names are plain-English labels. Each plant’s scientific name is shown in its pop-up. Many tropical trees have no everyday name, so they are labelled by their genus, such as “Inga tree”.</p></details>
 <details><summary>Good to know</summary><p>This turns data into sound as an artistic mapping. It is not a recording of a living plant or any physical process. Everything is computed in your browser and nothing is uploaded.</p></details>
