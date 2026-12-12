@@ -149,3 +149,61 @@ dialog h2{margin:0;font-size:1.4rem}
 .gt th{color:var(--mute);font:500 .66rem var(--fm);text-transform:uppercase;letter-spacing:.08em}
 .gtw{overflow-x:auto}
 input.gs{width:100%;height:44px;accent-color:var(--acc)}
+
+/* ===== Icons + compact controls ===== */
+.chip .ico{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.btn .ico-play{width:16px;height:16px}.busy .ico-play{display:none}
+.seg .ic .ico{width:16px;height:16px;flex:none;margin-right:6px}
+.slide button{display:grid;place-items:center;padding:0}
+.slide button .ico{width:16px;height:16px}
+.ab .btn{min-width:0;text-align:left}
+.ab .btn .ico{width:16px;height:16px}
+/* Phones (Android etc.): smaller buttons, sliders and cards. Targets stay >= 32px (WCAG 2.5.8 asks for 24px). */
+@media(max-width:599px){
+  .btn{min-height:36px;padding:0 14px;font-size:.66rem;letter-spacing:.1em;gap:6px}
+  .btn.ghost{padding:0}
+  .btn .ico{width:16px;height:16px}
+  .row{gap:8px}
+  legend{font-size:.88rem;margin-bottom:6px}
+  .ctl label,.ctl output{font-size:.85rem}
+  .slide{gap:6px}
+  .slide input{height:32px}
+  .slide button{width:34px;height:34px}
+  .slide button .ico{width:14px;height:14px}
+  .seg .ic{min-height:34px;padding:0 10px;font-size:.64rem}
+  .seg .ic .ico{width:14px;height:14px;margin-right:5px}
+  .ic{padding:8px 6px}
+  .ic b{font-size:.9rem}
+  .ic i .ico{width:24px;height:24px}
+  .chips button{min-height:32px;padding:0 10px}
+  .ab .btn{font-size:.62rem;padding:0 10px}
+}
+
+/* ===== Page titles hidden =====
+   The h1 on each page is no longer shown. It stays in the DOM, visually hidden, so screen readers
+   still announce the page and the router can still move keyboard focus to it on navigation. */
+h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ===== Usability pass =====
+   1. Compact look, 44px touch area on phones (invisible padding via ::after). 2. Visible hint text.
+   3. Control outlines >= 3:1 contrast. 4. Smaller text raised to a readable size. */
+:root{--edge:#857762}
+.ic,.chips button,textarea,.field,.pc{border-color:var(--edge)}
+.tabs a{font-size:.75rem;letter-spacing:.06em}
+.chips button{font-size:.75rem}
+.cap{font-size:.78rem}
+.tile dt{font-size:.78rem}
+.logo small{font-size:.66rem}
+.tile dd small{display:block;font:400 .78rem/1.3 var(--fb);color:var(--mute);margin-top:3px}
+.sum{font:400 1rem/1.5 var(--fb);color:var(--ink);margin:0 0 12px}
+#pmhelp{margin:8px 0 0}
+.btn,.slide button,.chips button,.seg label{position:relative}
+@media(max-width:599px){
+  .btn{font-size:.72rem}
+  .ab .btn{font-size:.68rem}
+  .chips button{min-height:34px}
+  .slide input{height:44px}
+  .btn::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+  .chips button::after,.seg label::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+  .slide button::after{content:"";position:absolute;inset:-5px}
+}
