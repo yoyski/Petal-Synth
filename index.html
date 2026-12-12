@@ -20,43 +20,39 @@
 <section class="view" id="v-home">
 <div class="hero-logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(72 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(144 20 20)" opacity=".8"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(216 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(288 20 20)" opacity=".8"/></g><circle cx="20" cy="20" r="8" fill="var(--brand)"/><path d="M13 20c1.6-5 3.2-5 4.7 0s3.2 5 4.7 0 3.1-5 4.6 0" fill="none" stroke="var(--surf)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
 <h1 tabindex="-1">Turn any numbers into music.</h1>
-<p class="lede">Paste a list or load a CSV. Petal Synth cleans the data, then builds the sound sample by sample with its own math, no audio libraries.</p>
-<div class="row"><a class="btn pri" href="#plants">Browse real plants →</a><a class="btn" href="#data">Use my own data</a><button class="btn" id="quick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Try an example</button></div>
+<div class="row"><a class="btn pri" href="#plants"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>Browse real plants</a><a class="btn" href="#data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v16"/></svg>Use my own data</a><button class="btn" id="quick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Try an example</button></div>
 <div class="steps"><a href="#data"><b>1 · Data</b><span>Paste or load numbers</span></a><a href="#sound"><b>2 · Sound</b><span>Pick an instrument</span></a><a href="#listen"><b>3 · Listen</b><span>Play and compare</span></a></div>
 </section>
 
 <section class="view" id="v-plants" hidden>
 <h1 tabindex="-1">Real plants</h1>
-<p class="lede">313 plants measured in published field studies. Tap one to see its numbers, then hear them.</p>
 <div class="card" style="padding:12px"><input type="search" id="q" class="field" placeholder="Search, for example Cladonia, Iris or Poa" aria-label="Search plants"><div class="chips" id="cats" role="group" aria-label="Plant categories"></div></div>
 <p class="cap" id="pcount" role="status"></p>
 <div class="pgrid" id="pgrid"></div>
-<div class="row"><button class="btn" id="more">Show more</button></div>
+<div class="row"><button class="btn" id="more"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Show more</button></div>
 </section>
 
 <section class="view" id="v-data" hidden>
 <h1 tabindex="-1">Your data</h1>
-<p class="lede">Any length, any scale. Text and headers are ignored.</p>
 <div class="card">
 <textarea id="inp" placeholder="Paste numbers here, for example: 0.2, 0.5, 0.1, 0.9 …" aria-label="Data values"></textarea>
 <div class="row"><label class="btn" tabindex="0" id="pick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Load file<input type="file" id="file" accept=".csv,.txt,text/plain,text/csv"></label><button class="btn" id="demo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(288 12 12)"/></svg>Rose curve</button><button class="btn ghost" id="clear">Clear</button><span class="chip" id="count" role="status">No numbers yet</span></div>
 <p id="err" role="alert"></p>
 </div>
-<div class="row end"><span></span><a class="btn pri" href="#sound">Next: Sound →</a></div>
+<div class="row end"><span></span><a class="btn pri" href="#sound">Next: Sound<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </section>
 
 <section class="view" id="v-sound" hidden>
 <h1 tabindex="-1">Shape the sound</h1>
-<p class="lede">Your data controls the pitch, brightness and movement.</p>
 <div class="card">
 <fieldset><legend>Instrument</legend><div class="insts" id="insts"></div></fieldset>
 <div class="two">
-<fieldset><legend>Pitch comes from</legend><div class="seg" role="radiogroup" aria-label="Pitch source"><label><input class="vh" type="radio" name="pm" value="zcr" checked><span class="ic">Zero-crossings</span></label><label><input class="vh" type="radio" name="pm" value="fft"><span class="ic">FFT peak</span></label></div></fieldset>
-<div class="ctl"><label for="dur">Length</label><output id="durv">7 s</output><div class="slide"><button type="button" data-t="dur" data-d="-1" aria-label="Shorter">−</button><input type="range" id="dur" min="2" max="14" value="7"><button type="button" data-t="dur" data-d="1" aria-label="Longer">+</button></div></div>
-<div class="ctl"><label for="wet">Room reverb</label><output id="wetv">35%</output><div class="slide"><button type="button" data-t="wet" data-d="-5" aria-label="Less reverb">−</button><input type="range" id="wet" min="0" max="100" step="5" value="35"><button type="button" data-t="wet" data-d="5" aria-label="More reverb">+</button></div></div>
+<fieldset><legend>Pitch comes from</legend><div class="seg" role="radiogroup" aria-label="Pitch source"><label><input class="vh" type="radio" name="pm" value="zcr" checked><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20" stroke-dasharray="2 2" opacity=".55"/><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>Zero-crossings</span></label><label><input class="vh" type="radio" name="pm" value="fft"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M9 20V6M13 20v-6M17 20V9M21 20v-4"/></svg>FFT peak</span></label></div><p class="cap" id="pmhelp"></p></fieldset>
+<div class="ctl"><label for="dur">Length</label><output id="durv">7 s</output><div class="slide"><button type="button" data-t="dur" data-d="-1" aria-label="Shorter"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" id="dur" min="2" max="14" value="7"><button type="button" data-t="dur" data-d="1" aria-label="Longer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+<div class="ctl"><label for="wet">Room reverb</label><output id="wetv">35%</output><div class="slide"><button type="button" data-t="wet" data-d="-5" aria-label="Less reverb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" id="wet" min="0" max="100" step="5" value="35"><button type="button" data-t="wet" data-d="5" aria-label="More reverb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
 </div>
 </div>
-<div class="row end"><a class="btn ghost" href="#data">← Data</a><button class="btn pri" id="go"><span class="spin"></span><span id="golab">Render sound</span></button></div>
+<div class="row end"><a class="btn ghost" href="#data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Data</a><button class="btn pri" id="go"><span class="spin"></span><svg class="ico ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="golab">Render sound</span></button></div>
 <p id="status" role="status"></p>
 </section>
 
@@ -65,14 +61,15 @@
 <div class="empty card" id="empty"><div class="big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div><h2>Nothing rendered yet</h2><p>Add data and choose an instrument, then press Render sound.</p><a class="btn pri" href="#sound">Go to Sound →</a></div>
 <div id="res" hidden>
 <div class="card">
+<p class="sum" id="sum" role="status"></p>
 <audio id="aud" controls></audio>
-<div class="ab" id="ab" hidden><span class="chip">Compare</span><button class="btn" id="aPrev"></button><button class="btn" id="aCur"></button></div>
+<div class="ab" id="ab" hidden><span class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L4 8l4 4M4 8h13M16 12l4 4-4 4M20 16H7"/></svg>Compare</span><button class="btn" id="aPrev"></button><button class="btn" id="aCur"></button></div>
 <canvas id="cv" width="1000" height="200" style="margin-top:8px" aria-label="Waveform of the rendered sound"></canvas>
 <p class="cap">Waveform (amplitude over time)</p>
 <canvas id="sp" width="1000" height="240" style="margin-top:6px" aria-label="Live spectrum analyzer: low pitches on the left, high pitches on the right"></canvas>
 <p class="cap">Live spectrum: low pitches on the left, high on the right. Press play and the wave of energy ripples from left to right.</p>
 <dl class="tiles" id="tiles"></dl>
-<div class="row"><a class="btn" href="#sound">Change sound</a><span class="cap" id="info"></span></div>
+<div class="row"><a class="btn" href="#sound"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Change sound</a><span class="cap" id="info"></span></div>
 <p class="cap" id="dlmsg" role="status"></p>
 </div>
 </div>
@@ -80,7 +77,6 @@
 
 <section class="view g" id="v-guide" hidden>
 <h1 tabindex="-1">Guide</h1>
-<p class="lede">How your numbers become sound: the real formulas, with live plots drawn from your own data.</p>
 <div class="chips" id="gnav" role="group" aria-label="Jump to a section" style="margin:0 0 6px"><button type="button" data-g="g-chain">Signal chain</button><button type="button" data-g="g-num">Your numbers</button><button type="button" data-g="g-map">What controls what</button><button type="button" data-g="g-inst">Instruments</button><button type="button" data-g="g-filt">Filter</button><button type="button" data-g="g-out">Reverb &amp; output</button></div>
 <p class="cap" id="g-src" role="status"></p>
 
@@ -135,14 +131,14 @@ LOUDNESS FOLLOWER   env[n] += 0.0004·(|x(t)| − env[n])
 </main>
 <nav class="tabs" aria-label="Main"><a href="#home" data-r="home"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i><span>Home</span></a><a href="#plants" data-r="plants"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19l8-8"/></svg></i><span>Plants</span></a><a href="#data" data-r="data"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></i><span>Data</span></a><a href="#sound" data-r="sound"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11"/><path d="M18 6h3"/><circle cx="16" cy="6" r="2"/><path d="M3 12h3"/><path d="M10 12h11"/><circle cx="8" cy="12" r="2"/><path d="M3 18h12"/><path d="M19 18h2"/><circle cx="17" cy="18" r="2"/></svg></i><span>Sound</span></a><a href="#listen" data-r="listen"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></i><span>Listen</span></a><a href="#guide" data-r="guide"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h14"/><path d="M9 8h6"/></svg></i><span>Guide</span></a></nav>
 </div>
-<dialog id="pd" aria-labelledby="pdt"><div class="row end" style="margin:0"><div><h2 id="pdt"></h2><p class="cap" id="pdsub" style="margin:0"></p></div><button class="btn ghost" id="pdx">Close</button></div>
+<dialog id="pd" aria-labelledby="pdt"><div class="row end" style="margin:0"><div><h2 id="pdt"></h2><p class="cap" id="pdsub" style="margin:0"></p></div><button class="btn ghost" id="pdx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
 <p style="margin:10px 0 4px"><span class="chip" id="pdc"></span> <span class="chip" id="pdk"></span></p>
 <p id="pdm" class="sub" style="margin:8px 0"></p>
 <svg class="chart" id="pdchart" preserveAspectRatio="none" role="img" aria-label="Bar chart of the plant measurements"></svg>
 <dl class="tiles" id="pds"></dl>
 <details><summary>All the numbers</summary><p class="vals" id="pdv"></p></details>
 <p class="cap" id="pdsrc"></p>
-<div class="row"><button class="btn pri" id="pdr">Render sound</button><button class="btn" id="pdu">Use in Data page</button></div>
+<div class="row"><button class="btn pri" id="pdr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Render sound</button><button class="btn" id="pdu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v16"/></svg>Use in Data page</button></div>
 <p class="cap">The sound uses your chosen instrument. Change it on the Sound page.</p></dialog>
 <script src="script.js"></script>
 </body>
