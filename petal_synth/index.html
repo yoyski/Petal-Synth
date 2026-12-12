@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Petal Synth: index.html holds the markup only.
+     style.css  = all styling (light/dark themes via CSS variables)
+     script.js  = all logic, including the hand-written DSP engine (see the header comment there) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Petal Synth</title>
+<meta name="claude:search" content="Petal Synth is a multi-page web app that turns numbers into music. It includes a catalog of 313 real plant records from published field studies (rainforest trees, heath shrubs, mosses, lichens, meadow herbs, iris flowers and tree growth). Tap a plant to see its real measurements, then render and download the sound as a WAV file. You can also paste your own data. Hand-written DSP. The Guide page explains the DSP with live formulas and plots for each instrument. Also called a data sonification tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="logo" href="#home" aria-label="Petal Synth home"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(72 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(144 20 20)" opacity=".8"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(216 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(288 20 20)" opacity=".8"/></g><circle cx="20" cy="20" r="8" fill="var(--brand)"/><path d="M13 20c1.6-5 3.2-5 4.7 0s3.2 5 4.7 0 3.1-5 4.6 0" fill="none" stroke="var(--surf)" stroke-width="1.8" stroke-linecap="round"/></svg><span>Petal Synth<small>Data in, music out</small></span></a></header>
+<nav class="rail" aria-label="Main"><a class="logo" href="#home" aria-label="Petal Synth home" style="min-height:0;flex-direction:row;color:var(--ink);font-size:1.15rem;justify-content:flex-start;gap:10px;padding:4px 8px 16px;text-decoration:none"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(72 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(144 20 20)" opacity=".8"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(216 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(288 20 20)" opacity=".8"/></g><circle cx="20" cy="20" r="8" fill="var(--brand)"/><path d="M13 20c1.6-5 3.2-5 4.7 0s3.2 5 4.7 0 3.1-5 4.6 0" fill="none" stroke="var(--surf)" stroke-width="1.8" stroke-linecap="round"/></svg><span>Petal Synth<small>Data in, music out</small></span></a><a href="#home" data-r="home"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i><span>Home</span></a><a href="#plants" data-r="plants"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19l8-8"/></svg></i><span>Plants</span></a><a href="#data" data-r="data"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></i><span>Data</span></a><a href="#sound" data-r="sound"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11"/><path d="M18 6h3"/><circle cx="16" cy="6" r="2"/><path d="M3 12h3"/><path d="M10 12h11"/><circle cx="8" cy="12" r="2"/><path d="M3 18h12"/><path d="M19 18h2"/><circle cx="17" cy="18" r="2"/></svg></i><span>Sound</span></a><a href="#listen" data-r="listen"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></i><span>Listen</span></a><a href="#guide" data-r="guide"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h14"/><path d="M9 8h6"/></svg></i><span>Guide</span></a></nav>
+<main class="views" id="views">
+
+<section class="view" id="v-home">
+<div class="hero-logo" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(72 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(144 20 20)" opacity=".8"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(216 20 20)" opacity=".9"/><ellipse cx="20" cy="10.5" rx="5.2" ry="8.5" transform="rotate(288 20 20)" opacity=".8"/></g><circle cx="20" cy="20" r="8" fill="var(--brand)"/><path d="M13 20c1.6-5 3.2-5 4.7 0s3.2 5 4.7 0 3.1-5 4.6 0" fill="none" stroke="var(--surf)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+<h1 tabindex="-1">Turn any numbers into music.</h1>
+<p class="lede">Paste a list or load a CSV. Petal Synth cleans the data, then builds the sound sample by sample with its own math, no audio libraries.</p>
+<div class="row"><a class="btn pri" href="#plants">Browse real plants →</a><a class="btn" href="#data">Use my own data</a><button class="btn" id="quick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Try an example</button></div>
+<div class="steps"><a href="#data"><b>1 · Data</b><span>Paste or load numbers</span></a><a href="#sound"><b>2 · Sound</b><span>Pick an instrument</span></a><a href="#listen"><b>3 · Listen</b><span>Play, compare, download</span></a></div>
+</section>
+
+<section class="view" id="v-plants" hidden>
+<h1 tabindex="-1">Real plants</h1>
+<p class="lede">313 plants measured in published field studies. Tap one to see its numbers, then hear them.</p>
+<div class="card" style="padding:12px"><input type="search" id="q" class="field" placeholder="Search, for example Cladonia, Iris or Poa" aria-label="Search plants"><div class="chips" id="cats" role="group" aria-label="Plant categories"></div></div>
+<p class="cap" id="pcount" role="status"></p>
+<div class="pgrid" id="pgrid"></div>
+<div class="row"><button class="btn" id="more">Show more</button></div>
+</section>
+
+<section class="view" id="v-data" hidden>
+<h1 tabindex="-1">Your data</h1>
+<p class="lede">Any length, any scale. Text and headers are ignored.</p>
+<div class="card">
+<textarea id="inp" placeholder="Paste numbers here, for example: 0.2, 0.5, 0.1, 0.9 …" aria-label="Data values"></textarea>
+<div class="row"><label class="btn" tabindex="0" id="pick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Load file<input type="file" id="file" accept=".csv,.txt,text/plain,text/csv"></label><button class="btn" id="demo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="4" transform="rotate(288 12 12)"/></svg>Rose curve</button><button class="btn ghost" id="clear">Clear</button><span class="chip" id="count" role="status">No numbers yet</span></div>
+<p id="err" role="alert"></p>
+</div>
+<div class="row end"><span></span><a class="btn pri" href="#sound">Next: Sound →</a></div>
+</section>
+
+<section class="view" id="v-sound" hidden>
+<h1 tabindex="-1">Shape the sound</h1>
+<p class="lede">Your data controls the pitch, brightness and movement.</p>
+<div class="card">
+<fieldset><legend>Instrument</legend><div class="insts" id="insts"></div></fieldset>
+<div class="two">
+<fieldset><legend>Pitch comes from</legend><div class="seg" role="radiogroup" aria-label="Pitch source"><label><input class="vh" type="radio" name="pm" value="zcr" checked><span class="ic">Zero-crossings</span></label><label><input class="vh" type="radio" name="pm" value="fft"><span class="ic">FFT peak</span></label></div></fieldset>
+<div class="ctl"><label for="dur">Length</label><output id="durv">7 s</output><div class="slide"><button type="button" data-t="dur" data-d="-1" aria-label="Shorter">−</button><input type="range" id="dur" min="2" max="14" value="7"><button type="button" data-t="dur" data-d="1" aria-label="Longer">+</button></div></div>
+<div class="ctl"><label for="wet">Room reverb</label><output id="wetv">35%</output><div class="slide"><button type="button" data-t="wet" data-d="-5" aria-label="Less reverb">−</button><input type="range" id="wet" min="0" max="100" step="5" value="35"><button type="button" data-t="wet" data-d="5" aria-label="More reverb">+</button></div></div>
+</div>
+</div>
+<div class="row end"><a class="btn ghost" href="#data">← Data</a><button class="btn pri" id="go"><span class="spin"></span><span id="golab">Render sound</span></button></div>
+<p id="status" role="status"></p>
+</section>
+
+<section class="view" id="v-listen" hidden>
+<h1 tabindex="-1">Listen</h1>
+<div class="empty card" id="empty"><div class="big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div><h2>Nothing rendered yet</h2><p>Add data and choose an instrument, then press Render sound.</p><a class="btn pri" href="#sound">Go to Sound →</a></div>
+<div id="res" hidden>
+<div class="card">
+<audio id="aud" controls></audio>
+<div class="ab" id="ab" hidden><span class="chip">Compare</span><button class="btn" id="aPrev"></button><button class="btn" id="aCur"></button></div>
+<canvas id="cv" width="1000" height="200" style="margin-top:8px" aria-label="Waveform of the rendered sound"></canvas>
+<p class="cap">Waveform (amplitude over time)</p>
+<canvas id="sp" width="1000" height="240" style="margin-top:6px" aria-label="Live spectrum analyzer: low pitches on the left, high pitches on the right"></canvas>
+<p class="cap">Live spectrum: low pitches on the left, high on the right. Press play and the wave of energy ripples from left to right.</p>
+<dl class="tiles" id="tiles"></dl>
+<div class="row"><button class="btn pri" id="dl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Download .wav</button><a class="btn" href="#sound">Change sound</a><span class="cap" id="info"></span></div>
+<p class="cap" id="dlmsg" role="status"></p>
+</div>
+</div>
+</section>
+
+<section class="view g" id="v-guide" hidden>
+<h1 tabindex="-1">Guide</h1>
+<p class="lede">How your numbers become sound: the real formulas, with live plots drawn from your own data.</p>
+<div class="chips" id="gnav" role="group" aria-label="Jump to a section" style="margin:0 0 6px"><button type="button" data-g="g-chain">Signal chain</button><button type="button" data-g="g-num">Your numbers</button><button type="button" data-g="g-map">What controls what</button><button type="button" data-g="g-inst">Instruments</button><button type="button" data-g="g-filt">Filter</button><button type="button" data-g="g-out">Reverb &amp; output</button></div>
+<p class="cap" id="g-src" role="status"></p>
+
+<div class="card" id="g-chain">
+<h2>The signal chain</h2>
+<p>Digital audio is just a list of numbers: 44,100 per second (SR = 44100), one every 22.7 µs. Petal Synth computes each one in plain JavaScript with its own sin, exp, log and FFT, and no audio library.</p>
+<div class="flow"><span class="chip">1 Your numbers</span><i>→</i><span class="chip">2 Condition</span><i>→</i><span class="chip">3 Analyse</span><i>→</i><span class="chip">4 Oscillator</span><i>→</i><span class="chip">5 Instrument voice</span><i>→</i><span class="chip">6 Envelope + filter</span><i>→</i><span class="chip">7 Reverb</span><i>→</i><span class="chip">8 tanh + WAV</span></div>
+<p><b>2 Condition</b> centres, scales and tapers the data. <b>3 Analyse</b> measures it (zero-crossings or FFT for pitch, step size for motion). <b>4 Oscillator</b> reads your data as a looping wavetable. <b>5 Voice</b> is where instruments differ: raw data, FM, a vibrating string, or stacked harmonics. <b>6</b> shapes loudness and brightness from the data. <b>7</b> adds a room. <b>8</b> limits peaks and writes 16-bit samples.</p>
+</div>
+
+<div class="card" id="g-num"></div>
+<div class="card" id="g-follow"></div>
+
+<div class="card" id="g-map">
+<h2>What controls what</h2>
+<p>Every instrument gets its pitch, brightness and motion from the same measurements. They differ in how the voice itself is made.</p>
+<div class="gtw"><table class="gt"><thead><tr><th>Quantity</th><th>Comes from your data as</th><th>Used by</th></tr></thead><tbody>
+<tr><td>Base pitch f0</td><td>ZCR or FFT peak, 110 to 880 Hz</td><td>All</td></tr>
+<tr><td>Note sequence</td><td>x(t) at the playhead → pentatonic degree 0 to 4</td><td>Bell, Plucked, E-piano</td></tr>
+<tr><td>Brightness</td><td>Smoothed |x| (loudness follower) → filter cutoff</td><td>All</td></tr>
+<tr><td>Resonance</td><td>Same follower → filter Q</td><td>All</td></tr>
+<tr><td>Wobble depth</td><td>Mean step size MAD → depth = min(6, 0.4 + 40·MAD)</td><td>All with FM/PM amount above 0</td></tr>
+<tr><td>Wobble speed</td><td>ZCR → LFO 0.3 to 0.9 Hz</td><td>All</td></tr>
+<tr><td>Tone colour</td><td>Flower wave: the data is the wave. Bell/E-piano: FM index. Plucked: string starting shape. Organ/Flute/Pad: fixed harmonic recipe</td><td>Per instrument</td></tr>
+</tbody></table></div>
+<h3>Shared formulas</h3>
+<div class="fm">OSCILLATOR  (one trip through your data = one cycle of the wave)
+  φ[n+1] = φ[n] + f·N/SR            φ wraps at N, cycle position c = φ/N
+  f = fn·(1 + 0.03·depth·m·fmd)·(1 + vib·sin(2π·5.2·n/SR))
+  s = H(x, φ + depth·0.02·N·m)       m = data read by a slow LFO pointer, −1…+1
+
+HERMITE READ  H(x, p)     i = ⌊p⌋, u = p − i, y₋₁…y₂ = x[i−1 … i+2] (circular)
+  c₁ = ½(y₁ − y₋₁)   c₂ = y₋₁ − 2.5y₀ + 2y₁ − ½y₂   c₃ = ½(y₂ − y₋₁) + 1.5(y₀ − y₁)
+  H = ((c₃·u + c₂)·u + c₁)·u + y₀
+
+LOUDNESS FOLLOWER   env[n] += 0.0004·(|x(t)| − env[n])
+  x(t) = data at position n/dryN·N     time constant = 1/(0.0004·44100) = 56.7 ms</div>
+</div>
+
+<div class="card" id="g-inst"></div>
+<div class="card" id="g-filt"></div>
+<div class="card" id="g-out"></div>
+
+<div class="card">
+<details open><summary>Hear nothing?</summary><p>Check your device volume and silent switch. If the built-in player is blocked, press Download .wav and open the file in any player.</p></details>
+<details><summary>Tips</summary><p>Smooth data gives soft tones and noisy data gives bright, moving tones. Press Ctrl or Cmd + Enter in the data box to render quickly. Your instrument and sliders are remembered.</p></details>
+<details><summary>Where the plant data comes from</summary><p>Trees: Barro Colorado Island forest plots (Condit et al. 2002). Shrubs, mosses and lichens: Finnish pine-forest lichen pastures (Väre et al. 1995). Meadow plants: Dutch dune meadows (Batterink and Wijffels 1983). Iris flowers: Anderson 1935 and Fisher 1936. Tree growth: R datasets. Each plant page lists its own source. Everyday names are plain-English labels. Each plant’s scientific name is shown in its pop-up. Many tropical trees have no everyday name, so they are labelled by their genus, such as “Inga tree”.</p></details>
+<details><summary>Good to know</summary><p>This turns data into sound as an artistic mapping. It is not a recording of a living plant or any physical process. Everything is computed in your browser and nothing is uploaded.</p></details>
+</div>
+</section>
+
+</main>
+<nav class="tabs" aria-label="Main"><a href="#home" data-r="home"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i><span>Home</span></a><a href="#plants" data-r="plants"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19l8-8"/></svg></i><span>Plants</span></a><a href="#data" data-r="data"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></i><span>Data</span></a><a href="#sound" data-r="sound"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11"/><path d="M18 6h3"/><circle cx="16" cy="6" r="2"/><path d="M3 12h3"/><path d="M10 12h11"/><circle cx="8" cy="12" r="2"/><path d="M3 18h12"/><path d="M19 18h2"/><circle cx="17" cy="18" r="2"/></svg></i><span>Sound</span></a><a href="#listen" data-r="listen"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></i><span>Listen</span></a><a href="#guide" data-r="guide"><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h14"/><path d="M9 8h6"/></svg></i><span>Guide</span></a></nav>
+</div>
+<dialog id="pd" aria-labelledby="pdt"><div class="row end" style="margin:0"><div><h2 id="pdt"></h2><p class="cap" id="pdsub" style="margin:0"></p></div><button class="btn ghost" id="pdx">Close</button></div>
+<p style="margin:10px 0 4px"><span class="chip" id="pdc"></span> <span class="chip" id="pdk"></span></p>
+<p id="pdm" class="sub" style="margin:8px 0"></p>
+<svg class="chart" id="pdchart" preserveAspectRatio="none" role="img" aria-label="Bar chart of the plant measurements"></svg>
+<dl class="tiles" id="pds"></dl>
+<details><summary>All the numbers</summary><p class="vals" id="pdv"></p></details>
+<p class="cap" id="pdsrc"></p>
+<div class="row"><button class="btn pri" id="pdr">Render sound</button><button class="btn" id="pdu">Use in Data page</button></div>
+<p class="cap">The sound uses your chosen instrument. Change it on the Sound page.</p></dialog>
+<script src="script.js"></script>
+</body>
+</html>
