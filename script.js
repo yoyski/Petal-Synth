@@ -481,16 +481,51 @@ function vizStatic(f){                                      // resting picture: 
   vhist = []; for (let i = 0; i < VD + 4; i++) vhist.push(Float32Array.from(vsm));
   vizDraw();
 }
+/* Pitch-source name + icon, shown on the compare buttons and in the info line
+   (replaces the old "Previous" / "Latest" wording). */
+const PM_NAME = {zcr: "Zero-crossings", fft: "FFT peak"};
+const PM_ICO = {zcr: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20" stroke-dasharray="2 2" opacity=".55"/><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>', fft: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M9 20V6M13 20v-6M17 20V9M21 20v-4"/></svg>'};
+const abLabel = e => PM_ICO[e.pm] + e.label + " · " + PM_NAME[e.pm];
+/* Plain-language text for people who cannot see the plots (and anyone who prefers a sentence). */
+const PM_BY = {zcr: "counting zero-crossings", fft: "the FFT peak"};
+const PM_HELP = {zcr: "Counts how often your data crosses its own average. Busier, jumpier data gives a higher note.", fft: "Finds the strongest repeating pattern in your data and uses it as the note."};
+const NOTE_N = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+function noteName(f){ const m = pround(69 + 12 * plog(f / 440) / LN2); return NOTE_N[((m % 12) + 12) % 12] + (pfloor(m / 12) - 1); }
+
+/* Background rendering (Web Worker). synth() + encodeWav() are the slow part. They touch no page elements,
+   so the worker is built from the very same functions (toString) and runs them off the main thread.
+   The page stays responsive and the spinner keeps turning. If workers are blocked, it falls back to the
+   old main-thread path, so behaviour and output are identical either way. */
+let rWorker = null, rWorkerFail = false;
+function workerSrc(){
+  const fns = [pfloor, pround, pabs, pmin, pmax, psin, pcos, pexp, plog, ppow, herm, tanhS, synth, encodeWav];
+  return '"use strict";\nconst PI=' + PI + ',LN2=' + LN2 + ',LN10=' + LN10 + ',SR=' + SR + ';\nconst INST=' + JSON.stringify(INST) + ';\n' +
+    fns.map(f => f.toString()).join("\n") +
+    '\nonmessage=e=>{try{const d=e.data,s=synth(d.x,d.A,d.seconds,d.wet,d.inst),w=encodeWav(s);postMessage({ok:1,samples:s,wav:w},[s.buffer,w]);}catch(err){postMessage({ok:0,msg:String(err)});}};';
+}
+function offThread(x, A, seconds, wet, inst){
+  return new Promise(resolve => {
+    const local = () => { const samples = synth(x, A, seconds, wet, inst); resolve({samples, wav: encodeWav(samples)}); };
+    if (rWorkerFail || typeof Worker === "undefined" || typeof Blob === "undefined") return local();
+    try {
+      if (!rWorker) rWorker = new Worker(URL.createObjectURL(new Blob([workerSrc()], {type: "text/javascript"})));
+      const w = rWorker;
+      w.onmessage = e => { if (e.data.ok) resolve({samples: e.data.samples, wav: e.data.wav}); else { rWorkerFail = true; local(); } };
+      w.onerror = () => { rWorkerFail = true; try { w.terminate(); } catch (err) {} rWorker = null; local(); };
+      w.postMessage({x, A, seconds, wet, inst});
+    } catch (err) { rWorkerFail = true; local(); }
+  });
+}
 const hist = []; let cur = null, rafId = 0;
 function toB64(buf){ const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
 function show(e){
-  cur = e; drawWave(e.samples); vizStatic(e.samples);
+  cur = e; $("sum").textContent = e.sum; drawWave(e.samples); vizStatic(e.samples);
   const a = $("aud"); let tried = false;
   a.onerror = () => { if (!tried){ tried = true; a.src = "data:audio/wav;base64," + toB64(e.wav); } else $("dlmsg").textContent = "The built-in player is blocked in this view. Try another browser."; };
-  a.src = e.url; $("info").textContent = e.label + " · " + (e.wav.byteLength / 1024).toFixed(0) + " KB · 16-bit mono";
+  a.src = e.url; $("info").textContent = e.label + " · " + PM_NAME[e.pm] + " · " + (e.wav.byteLength / 1024).toFixed(0) + " KB · 16-bit mono";
   $("aPrev").setAttribute("aria-pressed", hist.length > 1 && e === hist[0]); $("aCur").setAttribute("aria-pressed", e === hist[hist.length - 1]);
 }
-function tile(k, v, tip){ const w = document.createElement("div"), t = document.createElement("dt"), d = document.createElement("dd"); w.className = "tile"; w.title = tip; t.textContent = k; d.textContent = v; w.append(t, d); return w; }
+function tile(k, v, tip){ const w = document.createElement("div"), t = document.createElement("dt"), d = document.createElement("dd"); w.className = "tile"; w.title = tip; t.textContent = k; d.textContent = v; if (tip){ const s = document.createElement("small"); s.textContent = tip; d.appendChild(s); } w.append(t, d); return w; }
 /* Render button: parse -> condition -> analyse -> synth -> encode WAV -> draw plots -> show player. */
 async function render(){
   const err = $("err"), btn = $("go"); err.textContent = "";
@@ -501,15 +536,17 @@ async function render(){
   btn.disabled = true; btn.classList.add("busy"); $("golab").textContent = "Rendering…"; $("status").textContent = "Building your sound sample by sample…";
   await new Promise(r => setTimeout(r, 50));
   const A = analyse(c.x, val("pm")), inst = val("inst");
-  const samples = synth(c.x, A, +$("dur").value, +$("wet").value, inst), wav = encodeWav(samples);
+  const {samples, wav} = await offThread(c.x, A, +$("dur").value, +$("wet").value, inst);
   const url = URL.createObjectURL(new Blob([wav], {type: "audio/wav"}));
   const name = INSTR.filter(r => r[0] === inst)[0][2];
-  hist.push({samples, wav, url, label: name}); if (hist.length > 2){ const o = hist.shift(); URL.revokeObjectURL(o.url); }
+  const pmNow = val("pm"), wobble = A.mod < 1.5 ? "gentle" : A.mod < 3.5 ? "moderate" : "strong";
+  const sum = name + ", " + (+$("dur").value) + " seconds, made from " + c.N.toLocaleString() + " numbers. Base note about " + noteName(A.f0) + " (" + A.f0.toFixed(0) + " Hz), chosen by " + PM_BY[pmNow] + ". Movement is " + wobble + ". Room reverb " + (+$("wet").value) + "%.";
+  hist.push({samples, wav, url, label: name, pm: pmNow, sum}); if (hist.length > 2){ const o = hist.shift(); URL.revokeObjectURL(o.url); }
   $("empty").hidden = true; $("res").hidden = false; $("dlmsg").textContent = "";
   const T = $("tiles"); T.textContent = "";
   [["Numbers", c.N.toLocaleString(), "How many values were read"], ["Pitch", A.f0.toFixed(0) + " Hz", "Base note chosen from your data"], ["Zero-crossings", A.zcr.toFixed(3), "How often the data swings across its average"], ["Roughness", A.mad.toFixed(4), "Average step between neighbouring values"], ["Mod depth", A.mod.toFixed(2), "How strongly the data bends the pitch"], ["Strongest cycle", A.k + "×", "Dominant repeat found by the FFT"]].forEach(r => T.append(tile(r[0], r[1], r[2])));
   $("ab").hidden = hist.length < 2;
-  if (hist.length > 1){ $("aPrev").textContent = "Previous · " + hist[0].label; $("aCur").textContent = "Latest · " + hist[1].label; }
+  if (hist.length > 1){ $("aPrev").innerHTML = abLabel(hist[0]); $("aCur").innerHTML = abLabel(hist[1]); }
   document.querySelectorAll('[data-r="listen"]').forEach(a => a.classList.add("has"));
   btn.disabled = false; btn.classList.remove("busy"); $("golab").textContent = "Render sound"; $("status").textContent = "";
   goto("listen"); route(true); show(hist[hist.length - 1]);
@@ -793,3 +830,7 @@ $("g-inst").onclick = e => { const b = e.target.closest("button[data-i]"); if (!
 addEventListener("hashchange", () => { if (location.hash === "#guide") gRefresh(); });
 if (location.hash === "#guide") gRefresh();
 })();
+
+/* Pitch-source help: one plain sentence under the Zero-crossings / FFT peak choice, updated as you switch. */
+(function(){ const sync = () => { $("pmhelp").textContent = PM_HELP[val("pm")]; };
+  document.querySelectorAll('input[name="pm"]').forEach(r => r.addEventListener("change", sync)); sync(); })();
